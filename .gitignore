@@ -12,3 +12,5 @@ wheels/
 # Environment secrets
 .env
 .env.local
+demo_output/
+work/
