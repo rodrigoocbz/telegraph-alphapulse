@@ -16,6 +16,14 @@ In high-stakes financial and decentralized finance (DeFi) environments, relying 
 
 ---
 
+## Video Demonstration
+
+A full 1080p walkthrough (2 minutes 35 seconds) covering autonomous swarm execution, Telegraph V2 engine consensus, WASM evaluator scoring, on-chain EIP-712 attestation, and quantitative backtesting:
+
+- Video file in repository: [`demo_alphapulse_automated.mp4`](demo_alphapulse_automated.mp4)
+
+---
+
 ## Core Capabilities
 
 - **Multi-Agent Swarm Architecture:** Executes three concurrent specialized sub-agents (`WhaleSentinel`, `MicrostructureAgent`, `MacroVolatilityAgent`) coordinated by an arbitration layer (`TelegraphSwarmArbiter`).
