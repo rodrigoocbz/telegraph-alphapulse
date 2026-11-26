@@ -27,7 +27,7 @@ jobs:
 
     - name: Run Test Suite
       run: |
-        python tests/test_agent.py
+        python -m unittest discover -s tests -v
 
     - name: Verify CLI Runner Execution
       run: |
