@@ -5,9 +5,23 @@ The live workflow purchases `CRYPTO_PRICE_USD` through Telegraph using the
 Anjoman API-key escrow route, compares the returned price with Binance BTC/USDT,
 ETH/USDT or SOL/USDT, and flags discrepancies for human review. It executes no trades.
 
-**Current validation:** automated fixture tests cover the live adapter and error
-handling. A real paid end-to-end call and its receipt have **not yet been verified**
-in this checkout. Do not present fixtures or the old video as purchase evidence.
+**Current validation (26 November 2026):** two real BTC purchases completed through
+Telegraph, each billed 0.01 test USDC. The second was recorded in the dashboard.
+20 automated tests pass. Returned receipts are retained; final epoch settlement
+has not been independently verified.
+
+## Submission demo and evidence
+
+- [Final demo — 2 min 10 sec, 1080p](demo_alphapulse_submission.mp4): actual
+  purchase capture plus readable result, receipt, failure and reproduction cards.
+- [Unedited 2 min 05 sec screen recording](demo_alphapulse_live.mp4).
+- [Recorded purchase and receipt](submission/live-audit.json).
+- [Earlier insufficient-balance failure](submission/insufficient-balance.json).
+
+The videos have on-screen English explanations and no voiceover. They contain
+testnet evidence, not API keys. The observed prices are historical snapshots,
+not current quotes. The first purchase's signal lookup also returned the node's
+`verification.verified: true`; this is not an independent on-chain verification.
 
 ## Run locally
 
@@ -78,8 +92,8 @@ executed WASM evaluators, protocol attestations, historical performance or trade
 Some reference market quotes/candles use Binance, with a synthetic fallback only
 in the simulation. The WebSocket module is experimental and not wired into the live audit.
 
-`demo_alphapulse_automated.mp4` is the earlier simulation walkthrough. Replace it
-with a 2–5 minute recording of the real purchase before submission.
+`demo_alphapulse_automated.mp4` is the earlier simulation walkthrough. Use
+`demo_alphapulse_submission.mp4` for the current submission.
 `scripts/deploy_contract.py` only demonstrates local signature recovery: it does
 not deploy a contract or submit a transaction. The Telegram bot uses the simulation.
 Do not expose the dashboard publicly with a funded key: it has no user authentication.
@@ -91,7 +105,9 @@ python -m unittest discover -s tests -v
 ```
 
 Tests use HTTP fixtures and temporary SQLite databases; they do not spend funds,
-contact miners or alter the existing audit vault. CI is in `.github/workflows/ci.yml`.
+contact miners or alter the existing audit vault. The CI template is in `ci/ci.yml`;
+it is not active. GitHub rejected publishing it under `.github/workflows/` because
+the current OAuth credential lacks `workflow` scope.
 A passing suite proves the tested local behavior, not a successful live purchase.
 
 Docker: copy `.env.example` to `.env`, configure as needed, then
@@ -106,8 +122,8 @@ submission must be checked in the participant account; neither is established by
 
 Before submitting:
 
-- Complete a paid live audit, inspect its result and retain real evidence.
-- Record a 2–5 minute demo with input, request, provider, cost, result and a failure case.
+- Completed: paid live audit and retained real response/receipt evidence.
+- Completed: 2–5 minute demo with request, result, receipt and an observed failure summary.
 - Supply reproducible instructions, access, limitations and a short commercial summary.
 - Confirm the required star on `telegraphprotocol/bounties` and participant details.
 - Include genuine public progress/tutorial links and independent testing, if available.

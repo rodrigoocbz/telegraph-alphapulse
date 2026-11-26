@@ -7,9 +7,14 @@ See README.md for current setup, limitations and submission checklist.
 - Public node discovery serves `CRYPTO_PRICE_USD` with active providers.
 - An unsigned canonical BTC request returns the real 402 payment challenge,
   quoting 0.01 USDC and the Ethereum Sepolia escrow rail.
-- The previous API key is a placeholder, not a supported Anjoman credential.
+- A valid Anjoman key was supplied privately. Two paid BTC audits completed,
+  at 0.01 test USDC each; the second was recorded in the dashboard.
+- The final 130-second demo is `demo_alphapulse_submission.mp4`.
+- Real response/receipt and earlier balance failure are in `submission/`.
+- 20 local tests pass. The CI template remains inactive in `ci/ci.yml` because
+  the publishing OAuth credential lacks GitHub's `workflow` scope.
 
-## Implemented, awaiting paid end-to-end verification
+## Implemented and exercised end to end
 
 - API-key integration through Anjoman `/engine/ask` with escrow payment.
 - Independent Binance comparison and review threshold; no trading execution.
@@ -19,11 +24,13 @@ See README.md for current setup, limitations and submission checklist.
 
 ## Remaining before delivery
 
-A valid testnet API key and funded Anjoman escrow, an actual paid run and checked
-receipt, a new demo recording, participant-account checks and final submission.
+Participant-account checks, final submission and (when available) independent
+epoch-settlement verification. A signal lookup returned the node's own verified
+flag; that alone is not independent settlement verification.
 The old video and synthetic benchmark are not evidence of paid protocol usage.
 Earlier notes about accepted evaluator contributions have not been independently
 verified and must not be presented as confirmed current H2 eligibility.
 
 Deadline: 1 December 2026 23:59 UTC. Aim to deliver on 30 November.
-No project submission or public posting has been performed in this session.
+Code and demo are published to the GitHub repository. No final hackathon portal
+submission or social-network posting has been performed in this session.

@@ -1,0 +1,109 @@
+{
+  "id": "efc5014b-6272-45a4-97d4-2773a0b288f5",
+  "created_at": "2026-11-26T12:19:02.861441+00:00",
+  "mode": "LIVE",
+  "status": "COMPLETE",
+  "symbol": "BTC",
+  "threshold_pct": 1.0,
+  "request": {
+    "intent": "CRYPTO_PRICE_USD",
+    "params": {
+      "symbol": "BTC"
+    },
+    "paymentMethod": "escrow"
+  },
+  "max_reservation_usdc": 0.26,
+  "settlement_verification": "NOT_INDEPENDENTLY_VERIFIED",
+  "reference": {
+    "source": "Binance",
+    "pair": "BTCUSDT",
+    "price": 60685.26,
+    "observed_at": "2026-11-26T12:19:03.160254+00:00"
+  },
+  "response": {
+    "result": {
+      "miner_id": "32001",
+      "miner_name": "CoinGecko Crypto Price",
+      "endpoint": "/query",
+      "result": {
+        "price_usd": 60614
+      },
+      "result_shape": "intent",
+      "format_version": 1,
+      "field_status": {
+        "price_usd": "ok"
+      },
+      "input": {
+        "symbol": "BTC"
+      },
+      "input_schema_version": 3,
+      "cost_usd": 0.01,
+      "duration_ms": 149,
+      "timestamp": "2026-11-26T12:19:09.00480373Z",
+      "reasoning": "Intent: intent given by the caller\nMiner: The user is asking for the price of Bitcoin in USD. The CoinGecko Crypto Price miner has an endpoint '/query' that serves the CRYPTO_PRICE intent. The parameters 'ids' and 'vs_currencies' are required for this endpoint. Based on the provided parameters, 'symbol' is 'BTC', which maps to 'ids' as 'bitcoin'. The intent is CRYPTO_PRICE_USD, so 'vs_currencies' should be 'usd'.",
+      "intent": "CRYPTO_PRICE_USD",
+      "intent_version": 1,
+      "signal_hash": "0x9a19189bb5e396190cc923d94f4c175fc8e5b5dc69b98c8c6c13b046668a4e87",
+      "payments": [
+        {
+          "miner": "crypto-coingecko",
+          "intent": "CRYPTO_PRICE_USD",
+          "amount_uusdc": 10000,
+          "receipt_hash": "0x92ebcd3d8b1dc8595b6b7bf2b0981b354ee2e64368c35096b0f4fa1d1f19f392"
+        }
+      ],
+      "cost_usd_total": 0.01,
+      "delivery": "ranked_fallback",
+      "served_rank": 2,
+      "sources": [
+        {
+          "miner": "crypto-coingecko",
+          "intent": "CRYPTO_PRICE_USD"
+        }
+      ],
+      "findings": {
+        "items": [
+          {
+            "basis": "provider_reported",
+            "delivery": "ranked_fallback",
+            "evidence": "60614",
+            "name": "usd",
+            "path": "$.bitcoin.usd",
+            "type": "integer",
+            "value": 60614
+          }
+        ],
+        "raw_sha256": "8bc14895deb6a35f21511cd516b3d924d123cab9797a5c81e9c87c54bd97c8b6"
+      }
+    },
+    "receipt": {
+      "receipt_hash": "0x92ebcd3d8b1dc8595b6b7bf2b0981b354ee2e64368c35096b0f4fa1d1f19f392",
+      "rail": "escrow",
+      "payer": "0xe41fed3b8ee4cfb6e38e2be2a802bf651fae9ae7",
+      "miner": "3171",
+      "intent": "CRYPTO_PRICE_USD",
+      "amount_uusdc": "10000",
+      "epoch_id": 60,
+      "settlement": "epoch",
+      "chain": "telegraph",
+      "timestamp": 1795695549
+    }
+  },
+  "received_at": "2026-11-26T12:19:10.211480+00:00",
+  "receipt": {
+    "receipt_hash": "0x92ebcd3d8b1dc8595b6b7bf2b0981b354ee2e64368c35096b0f4fa1d1f19f392",
+    "rail": "escrow",
+    "payer": "0xe41fed3b8ee4cfb6e38e2be2a802bf651fae9ae7",
+    "miner": "3171",
+    "intent": "CRYPTO_PRICE_USD",
+    "amount_uusdc": "10000",
+    "epoch_id": 60,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1795695549
+  },
+  "provider_price_usd": 60614.0,
+  "discrepancy_pct": 0.1174255494662164,
+  "decision": "WITHIN_THRESHOLD",
+  "limitation": "USD vs USDT, different venues and observation times can explain discrepancies. This is not a buy/sell signal or proof of manipulation."
+}
