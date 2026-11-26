@@ -16,6 +16,7 @@ services:
       - .env
     volumes:
       - ./alphapulse_vault.db:/app/alphapulse_vault.db
+      - ./evidence:/app/evidence
 
   sentinel:
     build:
@@ -32,3 +33,4 @@ services:
       - terminal
     volumes:
       - ./alphapulse_vault.db:/app/alphapulse_vault.db
+      - ./evidence:/app/evidence

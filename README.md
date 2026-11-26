@@ -1,208 +1,121 @@
-# AlphaPulse Swarm
+# AlphaPulse — Telegraph price cross-check
 
-> Autonomous Verifiable Financial Intelligence Agent for Telegraph Protocol Season II  
-> Architecture: Multi-Agent Swarm · WASM Evaluator Arbitration · EIP-712 On-Chain Attestation
+A financial data audit tool for Telegraph Protocol Season II (Apps & Agents).
+The live workflow purchases `CRYPTO_PRICE_USD` through Telegraph using the
+Anjoman API-key escrow route, compares the returned price with Binance BTC/USDT,
+ETH/USDT or SOL/USDT, and flags discrepancies for human review. It executes no trades.
 
-[![Tests: Passing](https://img.shields.io/badge/tests-passing-00FFA3.svg?style=flat-square)](https://github.com/rodrigoocbz/telegraph-alphapulse)
-[![Python](https://img.shields.io/badge/python-3.9+-0B0F19.svg?style=flat-square)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-MIT-0B0F19.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![Telegraph Protocol](https://img.shields.io/badge/telegraph-season_ii-0B0F19.svg?style=flat-square)](https://telegraphprotocol.com)
-[![Docker](https://img.shields.io/badge/docker-ready-0B0F19.svg?style=flat-square)](https://www.docker.com/)
-[![Web3: EIP-712](https://img.shields.io/badge/eip-712-verified-0B0F19.svg?style=flat-square)](https://eips.ethereum.org/EIPS/eip-712)
+**Current validation:** automated fixture tests cover the live adapter and error
+handling. A real paid end-to-end call and its receipt have **not yet been verified**
+in this checkout. Do not present fixtures or the old video as purchase evidence.
 
-AlphaPulse Swarm is an autonomous financial risk sentinel and alpha generation engine built for the **Telegraph Protocol Season II Hackathon** (Track: **Apps & Agents**).
+## Run locally
 
-In high-stakes financial and decentralized finance (DeFi) environments, relying on unverified single-model LLM predictions or raw unverified API feeds introduces significant systemic risk due to hallucinations, orderbook manipulation, wash trading, and liquidity spoofing. AlphaPulse addresses this vulnerability by coordinating a **specialized multi-agent swarm**, formatting high-dimensional financial intents for **Telegraph's decentralized intelligence marketplace**, and executing trades strictly when competing miners achieve verifiable consensus scored by deterministic **WASM evaluators**, cryptographically attested through **EIP-712 structured data signatures**.
-
----
-
-## Video Demonstration
-
-A full 1080p walkthrough (2 minutes 35 seconds) covering autonomous swarm execution, Telegraph V2 engine consensus, WASM evaluator scoring, on-chain EIP-712 attestation, and quantitative backtesting:
-
-- Video file in repository: [`demo_alphapulse_automated.mp4`](demo_alphapulse_automated.mp4)
-
----
-
-## Core Capabilities
-
-- **Multi-Agent Swarm Architecture:** Executes three concurrent specialized sub-agents (`WhaleSentinel`, `MicrostructureAgent`, `MacroVolatilityAgent`) coordinated by an arbitration layer (`TelegraphSwarmArbiter`).
-- **High-Frequency WebSocket Telemetry (100ms):** Direct asynchronous stream connection to Binance orderbook depth (`@depth20@100ms`), catching microsecond bid-wall spoofing patterns before they hit candle bars.
-- **Deterministic WASM Validation:** Interrogates Telegraph's WebAssembly evaluation sandbox to penalize hallucinated or manipulated miner proposals (applying up to 95% penalty slashes during spoofing attacks).
-- **Quantitative Simulation Engine:** Includes a 60-period empirical backtesting framework comparing unverified LLM baselines against Telegraph-validated consensus, evaluating Sharpe ratios, Sortino ratios, and maximum drawdown.
-- **EIP-712 Cryptographic Attestation:** Every arbitrated trade recommendation is signed as an EIP-712 typed structured data hash, verifiable on-chain via EVM smart contracts.
-- **On-Chain Settlement Verification:** Includes a deployment and verification suite (`scripts/deploy_contract.py`) tested directly against Arbitrum Sepolia RPC.
-- **Autonomous Telegram Sentinel:** Long-polling notification daemon supporting interactive mobile audits (`/audit`, `/simulate`, `/backtest`, `/status`).
-- **Production-Ready Docker Stack:** Multi-stage `Dockerfile` and `docker-compose.yml` for unified single-command deployment of the terminal and background sentinel daemon.
-- **Automated CI/CD Pipeline:** Fully configured GitHub Actions workflow verifying test coverage, syntax, and execution on every commit.
-
----
-
-## System Architecture
-
-```mermaid
-flowchart TD
-    subgraph Market ["High-Frequency Market Telemetry"]
-        BinanceWS["Binance 100ms WebSocket Stream"]
-        BinanceREST["Binance Public REST API"]
-        OnChain["On-Chain Wallet Flows"]
-    end
-
-    subgraph Swarm ["AlphaPulse Multi-Agent Swarm"]
-        Whale["WhaleSentinel Agent"]
-        Micro["Microstructure Agent"]
-        Macro["MacroVolatility Agent"]
-        Arbiter["Telegraph Swarm Arbiter"]
-    end
-
-    subgraph Protocol ["Telegraph Protocol Network"]
-        Intent["High-Dimensional Intent Payload"]
-        Miners["Competing Miner Nodes (Mistral, DeepSeek, LLaMA, Unverified)"]
-        WASM["WASM Deterministic Evaluator Sandbox"]
-        Consensus["Ranked Verifiable Consensus Output"]
-    end
-
-    subgraph Execution ["Execution & Settlement Layer"]
-        EIP712["EIP-712 Typed Cryptographic Attestation"]
-        DB[("SQLite Audit Vault")]
-        Streamlit["Terminal Dashboard"]
-        Telegram["Autonomous Telegram Sentinel"]
-        SmartContract["Arbitrum Sepolia Smart Contract"]
-    end
-
-    Market --> Swarm
-    Whale & Micro & Macro --> Arbiter
-    Arbiter --> Intent
-    Intent --> Miners
-    Miners --> WASM
-    WASM --> Consensus
-    Consensus --> Arbiter
-    Arbiter --> EIP712
-    Arbiter --> DB
-    EIP712 --> Streamlit & Telegram & SmartContract
-```
-
----
-
-## Repository Structure
-
-```
-telegraph-alpha-agent/
-├── ci/
-│   └── ci.yml                # Automated CI test pipeline specification
-├── core/
-│   ├── models.py             # Pydantic schemas for Intents, Miners, Evaluators, and Reports
-│   ├── market_data.py        # Live Binance market data and stress simulation scenarios
-│   ├── websocket_feed.py     # Real-time 100ms WebSocket orderbook depth stream
-│   ├── telegraph_client.py   # Dual-mode Telegraph Protocol client (MOCK simulation & LIVE Season II)
-│   ├── agent.py              # Autonomous Alpha synthesis engine
-│   ├── swarm.py              # Multi-Agent Swarm (Whale, Micro, Macro) and Arbiter
-│   ├── backtest.py           # Quantitative backtesting simulation engine and metrics
-│   ├── crypto_attestation.py # EIP-712 typed data signing and Solidity verification contract
-│   └── database.py           # Persistent SQLite audit telemetry and miner leaderboard
-├── dashboard/
-│   └── app.py                # Streamlit quantitative terminal interface
-├── scripts/
-│   └── deploy_contract.py    # Arbitrum Sepolia on-chain verification script
-├── tests/
-│   └── test_agent.py         # Test suite covering Swarm, crypto, and backtest logic
-├── sentinel_bot.py           # Autonomous Telegram Sentinel daemon
-├── main.py                   # Terminal CLI runner
-├── Dockerfile                # Production multi-stage Docker build
-├── docker-compose.yml        # Orchestration for Terminal and Sentinel daemon
-├── requirements.txt          # Python dependencies
-├── .env.example              # Environment variables template
-└── README.md
-```
-
----
-
-## Installation & Quick Start
-
-### Option A: Local Virtual Environment
+Use Python 3.12:
 
 ```bash
-git clone https://github.com/rodrigoocbz/telegraph-alphapulse.git
-cd telegraph-alphapulse
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-Run test suite:
-```bash
-python tests/test_agent.py
-```
-
-Launch the quantitative terminal:
-```bash
+cp .env.example .env
 streamlit run dashboard/app.py
 ```
 
-Run on-chain Arbitrum Sepolia verification test:
+The default **MOCK_SIMULATION** screen runs the educational swarm. To use the
+real workflow, select **LIVE_SEASON_II_API**. Create an API key at
+https://anjoman.ai/dashboard/api-keys and set `TELEGRAPH_API_KEY` in `.env`.
+Use a testnet account, claim test tokens at https://anjoman.ai/dashboard/faucet,
+and deposit through Anjoman if the account has no available escrow balance.
+Never commit the key or paste it into a demo recording.
+
+Click **Check available balance (free)**, then **Purchase price and run audit**.
+Each click makes at most one paid HTTP request, with no automatic retry. Changing
+widgets or reloading the page does not purchase. Anjoman's routed endpoint reserves
+up to **0.26 USDC per request**, bills used provider calls (commonly 0.01 each),
+and releases unused escrow. At least 0.26 available is required by this client.
+This is a per-request reservation, not a daily budget; each new click is another
+purchase. Verify the account's testnet status before funding it.
+
+CLI equivalent (one purchase):
+
 ```bash
-python scripts/deploy_contract.py
+python main.py --mode LIVE --asset BTC --scenario NORMAL
 ```
 
-### Option B: Production Docker Deployment
+Expected output: actual provider price, reference price and observation time,
+percentage difference, `WITHIN_THRESHOLD` or `REVIEW_PRICE_DISCREPANCY`, and the
+service's receipt. A USD/USDT basis difference, venue difference or timing can
+explain a discrepancy: this is neither proof of manipulation nor trading advice.
+The default threshold is 1%; the dashboard allows changing it.
 
-Run the complete multi-container stack (Terminal + Telegram Sentinel Daemon):
+## Evidence and failure handling
+
+Live attempts are stored separately in `evidence/live_audits.sqlite3` (gitignored).
+The dashboard exports successful audits as JSON. Records retain the exact request,
+returned result, provider identity, signal hash and receipt, including receipt hash,
+epoch and amount where supplied. They do not contain API keys or authorization headers.
+A receipt is server-returned evidence; it is **not independently verified on-chain**.
+
+No usable verdict is produced for missing receipts, malformed prices, partial
+fulfillment, wrong intents, timeouts or service errors. A failed reference price
+request or insufficient balance prevents the purchase. After a timeout, inspect
+account spending before retrying: the server may have completed the call.
+Invalid paid responses are retained for inspection; an unusable answer may still
+have incurred a charge. No synthetic price replaces a failed live answer.
+
+For independent verification, inspect the signal through
+`GET https://devnode.telegraphprotocol.com/engine/v1/signal/{signal_hash}` and the
+epoch delivery through `GET /v1/blocks/{epoch_id}/deliveries/{receipt_hash}` at the
+node root. An open epoch can legitimately return 404. Do not claim final settlement
+until its evidence is available and checked.
+
+## Simulation and limitations
+
+The separate educational dashboard contains three deterministic agents, synthetic
+miner answers and evaluator scores, synthetic stress scenarios, a synthetic-return
+benchmark and locally signed EIP-712 reports. These are **not live LLM calls,
+executed WASM evaluators, protocol attestations, historical performance or trades**.
+Some reference market quotes/candles use Binance, with a synthetic fallback only
+in the simulation. The WebSocket module is experimental and not wired into the live audit.
+
+`demo_alphapulse_automated.mp4` is the earlier simulation walkthrough. Replace it
+with a 2–5 minute recording of the real purchase before submission.
+`scripts/deploy_contract.py` only demonstrates local signature recovery: it does
+not deploy a contract or submit a transaction. The Telegram bot uses the simulation.
+Do not expose the dashboard publicly with a funded key: it has no user authentication.
+
+## Tests
 
 ```bash
-docker compose up -d --build
+python -m unittest discover -s tests -v
 ```
 
----
+Tests use HTTP fixtures and temporary SQLite databases; they do not spend funds,
+contact miners or alter the existing audit vault. CI is in `.github/workflows/ci.yml`.
+A passing suite proves the tested local behavior, not a successful live purchase.
 
-## Terminal Features
+Docker: copy `.env.example` to `.env`, configure as needed, then
+`docker compose up --build terminal`. The optional `sentinel` service needs Telegram
+credentials. Persist live evidence using the mounted `evidence` directory.
 
-The interface is accessible at `http://localhost:8501`, featuring:
-- **Market Telemetry:** Real-time candlestick series and dynamic target bounds.
-- **Swarm Reasoning:** Independent telemetry contributions from concurrent sub-agents.
-- **WASM Evaluators:** Multi-miner accuracy, consistency, latency, and penalty rankings.
-- **Quantitative Benchmark:** Historical capital growth curves and risk-adjusted metrics.
-- **EIP-712 Attestation:** Structured data JSON payload and Solidity smart contract verifier.
-- **Audit Ledger:** Historical transaction records and miner win-rate metrics.
+## Submission
 
----
+Deadline: **1 December 2026, 23:59 UTC** (2 December, 00:59 Madrid).
+Submit through https://hackathon.telegraphprotocol.com/ . Registration and final
+submission must be checked in the participant account; neither is established by this repo.
 
-## Autonomous Telegram Sentinel
+Before submitting:
 
-Run the sentinel daemon:
-```bash
-python sentinel_bot.py
-```
+- Complete a paid live audit, inspect its result and retain real evidence.
+- Record a 2–5 minute demo with input, request, provider, cost, result and a failure case.
+- Supply reproducible instructions, access, limitations and a short commercial summary.
+- Confirm the required star on `telegraphprotocol/bounties` and participant details.
+- Include genuine public progress/tutorial links and independent testing, if available.
 
-Supported commands:
-- `/audit BTC` - Execute live Swarm and Telegraph evaluation on Bitcoin.
-- `/simulate spoofing` - Inject synthetic orderbook spoofing to verify evaluator defense.
-- `/backtest` - Retrieve 60-period quantitative benchmark summary.
-- `/status` - Check daemon, WASM sandbox, and protocol connectivity.
+Primary references (checked 26 November 2026):
+- [Rules](https://hackathon.telegraphprotocol.com/rules)
+- [API keys](https://anjoman.ai/docs/using/api-keys)
+- [Engine request and response](https://anjoman.ai/docs/using/engine-ask)
+- [Escrow and receipts](https://anjoman.ai/docs/using/escrow-inference)
 
----
-
-## On-Chain Verification (Solidity)
-
-AlphaPulse outputs standard **EIP-712 typed signatures** verifiable on Ethereum, Arbitrum, or Base:
-
-```solidity
-bytes32 digest = _hashTypedDataV4(keccak256(abi.encode(
-    REPORT_TYPEHASH,
-    keccak256(bytes(reportId)),
-    keccak256(bytes(asset)),
-    keccak256(bytes(action)),
-    currentPriceUsd,
-    confidenceBps,
-    keccak256(bytes(winningMiner)),
-    timestamp,
-    keccak256(bytes(proofHash))
-)));
-address recoveredSigner = ECDSA.recover(digest, signature);
-require(recoveredSigner == telegraphAttestor, "INVALID_TELEGRAPH_SIGNATURE");
-```
-
----
-
-## License
-
-This project is licensed under the MIT License. Developed for the Telegraph Protocol Season II Hackathon.
+MIT License.

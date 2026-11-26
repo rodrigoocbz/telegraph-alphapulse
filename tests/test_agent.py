@@ -1,4 +1,6 @@
 import unittest
+import tempfile
+from unittest.mock import patch
 import sys
 import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -13,6 +15,18 @@ from core.database import AlphaVaultDB
 from core.backtest import QuantitativeBacktestEngine
 
 class TestAlphaPulseSuite(unittest.TestCase):
+    def setUp(self):
+        import core.database as database
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        db_patch = patch.object(database, "DB_PATH", os.path.join(self.tmp.name, "test.db"))
+        db_patch.start()
+        self.addCleanup(db_patch.stop)
+        # These tests cover simulations, never external APIs.
+        network_patch = patch("core.market_data.httpx.Client", side_effect=RuntimeError("offline test"))
+        network_patch.start()
+        self.addCleanup(network_patch.stop)
+
 
     def test_market_snapshot(self):
         snapshot = MarketDataProvider.get_market_snapshot(MarketAsset.BTC, "NORMAL")

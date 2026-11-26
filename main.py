@@ -11,6 +11,17 @@ from core.telegraph_client import TelegraphClient
 console = Console()
 
 def run_cli(asset_str: str, scenario: str, mode: str):
+    if mode == "LIVE":
+        from core.live_audit import LivePriceAudit, AuditError
+        if scenario != "NORMAL":
+            raise SystemExit("LIVE does not accept synthetic stress scenarios.")
+        try:
+            console.print_json(data=LivePriceAudit().run(asset_str))
+        except AuditError as exc:
+            console.print(str(exc), markup=False)
+            raise SystemExit(1)
+        return
+    console.print("SIMULATION: synthetic miners, evaluations and stress data; no purchase or trade.")
     console.print(Panel.fit(
         "[bold cyan]⚡ AlphaPulse - Verifiable Financial Agent[/bold cyan]\n"
         "[italic magenta]Powered by Telegraph Protocol (Season II Engine)[/italic magenta]",

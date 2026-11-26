@@ -8,3 +8,8 @@ __pycache__
 .env
 alphapulse_vault.db
 .DS_Store
+
+.env.*
+evidence
+work
+demo_output

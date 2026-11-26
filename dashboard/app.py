@@ -253,8 +253,15 @@ mode = st.sidebar.radio(
     "Network Mode",
     options=["MOCK_SIMULATION", "LIVE_SEASON_II_API"],
     index=0,
-    help="Season II live connection kicks off on November 1st."
+    help="LIVE buys a price cross-check through Anjoman; MOCK runs the educational swarm."
 )
+
+if mode == "LIVE_SEASON_II_API":
+    from dashboard.live_view import render_live
+    render_live()
+    st.stop()
+
+st.warning("SIMULATION: miner answers, scores, market stress inputs and returns below are synthetic. EIP-712 signatures are local demo signatures, not Telegraph settlement evidence.")
 
 run_button = st.sidebar.button("Execute Swarm Audit", use_container_width=True)
 
@@ -279,7 +286,7 @@ st.markdown("""
         <div class='brand-sub'>Autonomous Verifiable Financial Intelligence · Telegraph Protocol Architecture</div>
     </div>
     <div style='text-align:right; font-family:"JetBrains Mono"; font-size:0.78rem; color:#64748B;'>
-        NETWORK: <span style='color:#00FFA3;'>TELEGRAPH-DEVNET-02</span><br>
+        NETWORK: <span style='color:#00FFA3;'>LOCAL SIMULATION</span><br>
         SIGNER: <span style='color:#00E5FF;'>0x90F8...C9C1</span>
     </div>
 </div>
