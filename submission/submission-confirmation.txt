@@ -1,0 +1,16 @@
+AlphaPulse submission confirmation
+Date: 2026-11-30
+Portal: https://anjoman.ai/dashboard/submit
+Track: Track 3: Apps
+Mission: Asset Management
+Repository: https://github.com/rodrigoocbz/telegraph-alphapulse
+Demo: https://github.com/rodrigoocbz/telegraph-alphapulse/blob/main/demo_alphapulse_submission.mp4
+
+Observed portal confirmation after submitting:
+"1 submission sent."
+"Your submissions" lists "AlphaPulse", "Track 3: Apps", "Repository", "Withdraw".
+
+Optional public-sharing permissions and buyer introductions were left unchecked.
+The submitted text reports provider duration_ms=149 (not end-to-end latency).
+Receipt evidence is service-returned; final settlement not independently verified.
+No public hosted app or customer adoption was claimed.
